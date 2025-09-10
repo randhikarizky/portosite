@@ -1,3 +1,44 @@
+export const FullName = "Randhika Rizkyaldi";
+
+export const Title = "Frontend Developer";
+
+export const ContactPerson = {
+  email: "rizkyran.rr@gmail.com",
+  phone: "+6287714355354",
+  linkedin: "https://linkedin.com/in/randhikar/",
+  website: "randhika.me",
+  location: "Jakarta, Indonesia",
+};
+
+export const About = [
+  "As a Frontend Developer at Alto Network, I already have atleast 3 years work experience in my speciality. Mainly, I used to work on developing and maintaining web apps. I'm fluent in NextJS and TypeScript. For API matters, I'm no stranger with Axios and React-Query. I also love creating custom-built components and functions in order to use them globally. And don't forget to mention, I also entrusted myself for the quality and performance of the web apps I worked on by resolving bugs.",
+  "Other than deadlines, I am also pursuing a Bachelor of Informatics Engineering degree at Universitas Terbuka , where I learn about information systems and computer programming. I have a certification in Full Stack Web Development from Impact Byte, where I gained more skills in HTML5, CSS3, JavaScript, and Node.js. I am fluent in English, as evidenced by my TOEFL score issued by ELSKILL English Course.",
+];
+
+export const Education = [
+  {
+    name: "Universitas Terbuka",
+    degree: "Bachelor of Information Technology",
+    field: "Information System",
+    start: "2023",
+    end: "",
+  },
+  {
+    name: "Impact Byte Coding Bootcamp",
+    degree: "",
+    field: "Full-Stack Web Developer",
+    start: "2021",
+    end: "2021",
+  },
+  {
+    name: "SMK Negeri 1 Cianjur",
+    degree: "High School Degree",
+    field: "Software Engineering",
+    start: "2016",
+    end: "2019",
+  },
+];
+
 export const WorkExperience = [
   {
     place: "PT ALTO Network",
@@ -41,7 +82,7 @@ export const WorkExperience = [
     projects: ["ergb.co.id", "admin.ergb.co.id"],
     stacks: ["NextJS, TypeScript, HTML, CSS, MaterialUI, Axios, React-Query"],
     jobDesk: [
-      "The project called RGB was assigned to me. It is a web application that functions for event ticket management.",
+      "Completed a web-app project called RGB. It is a web application that functions for event ticket management.",
       "Both client-side and administrator-side are developed by me in the Front-End section.",
       "For the main tech stack of this application, NextJS and TypeScript are used.",
       "MUI is also used as the component library.",
@@ -93,10 +134,9 @@ export const WorkExperience = [
   },
 ];
 
-export const SkillAbilities = [
-  "Problem Solving",
+export const HardSkills = [
   "NextJS",
-"ReactJS",
+  "ReactJS",
   "JavaScript",
   "TypeScript",
   "HTML",
@@ -106,8 +146,14 @@ export const SkillAbilities = [
   "Axios",
   "React-Query",
   "Redux",
-  "Analytical Thinking",
   "UI Slicing",
   "Clean Code Implementation",
   "Atomic Folder Structure",
 ];
+
+export const SoftSkills = [
+  "Problem Solving",
+  "Analytical Thinking",
+  "Task Management",
+  "Time Management",
+]
