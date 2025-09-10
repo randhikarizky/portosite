@@ -1,3 +1,7 @@
+import dayjs from "dayjs";
+import relativeTime from 'dayjs/plugin/relativeTime'
+dayjs.extend(relativeTime);
+
 export const FullName = "Randhika Rizkyaldi";
 
 export const Title = "Frontend Developer";
@@ -5,13 +9,13 @@ export const Title = "Frontend Developer";
 export const ContactPerson = {
   email: "rizkyran.rr@gmail.com",
   phone: "+6287714355354",
-  linkedin: "https://linkedin.com/in/randhikar/",
+  linkedin: "linkedin.com/in/randhikar",
   website: "randhika.me",
   location: "Jakarta, Indonesia",
 };
 
 export const About = [
-  "As a Frontend Developer at Alto Network, I already have atleast 3 years work experience in my speciality. Mainly, I used to work on developing and maintaining web apps. I'm fluent in NextJS and TypeScript. For API matters, I'm no stranger with Axios and React-Query. I also love creating custom-built components and functions in order to use them globally. And don't forget to mention, I also entrusted myself for the quality and performance of the web apps I worked on by resolving bugs.",
+  "As a Frontend Developer at Alto Network, I already have atleast "+ dayjs().from("2021", true) +" work experience in my speciality. Mainly, I used to work on developing and maintaining web apps. I'm fluent in NextJS and TypeScript. For API matters, I'm no stranger with Axios and React-Query. I also love creating custom-built components and functions in order to use them globally. And don't forget to mention, I also entrusted myself for the quality and performance of the web apps I worked on by resolving bugs.",
   "Other than deadlines, I am also pursuing a Bachelor of Informatics Engineering degree at Universitas Terbuka , where I learn about information systems and computer programming. I have a certification in Full Stack Web Development from Impact Byte, where I gained more skills in HTML5, CSS3, JavaScript, and Node.js. I am fluent in English, as evidenced by my TOEFL score issued by ELSKILL English Course.",
 ];
 
@@ -45,6 +49,7 @@ export const WorkExperience = [
     position: "Front-End Developer",
     start: "Jan 2024",
     end: "",
+    location: "Jakarta, Indonesia",
     projects: ["altoconnect.id"],
     stacks: ["NextJS, JavaScript, HTML, CSS, Bootstrap, Axios"],
     jobDesk: [
@@ -62,6 +67,7 @@ export const WorkExperience = [
     position: "Front-End Developer",
     start: "June 2022",
     end: "Dec 2023",
+    location: "Jakarta, Indonesia",
     projects: ["speed.autopedia.id"],
     stacks: ["NextJS, TypeScript, HTML, CSS, Bootstrap, Axios, React-Query"],
     jobDesk: [
@@ -79,7 +85,8 @@ export const WorkExperience = [
     position: "Freelance Front-End Developer",
     start: "Oct 2023",
     end: "",
-    projects: ["ergb.co.id", "admin.ergb.co.id"],
+    location: "Cianjur, Indonesia",
+    projects: ["ergb.co.id", "admin.ergb.co.id", "https://dev-fe-admin-artdeco.asqi.co.id/", "https://dev-fe-mobile-artdeco.asqi.co.id/"],
     stacks: ["NextJS, TypeScript, HTML, CSS, MaterialUI, Axios, React-Query"],
     jobDesk: [
       "Completed a web-app project called RGB. It is a web application that functions for event ticket management.",
@@ -97,6 +104,7 @@ export const WorkExperience = [
     position: "Front-End Developer",
     start: "Dec 2021",
     end: "June 2022",
+    location: "South Tangerang, Indonesia",
     projects: [],
     stacks: ["ReactJS, JavaScript, HTML, CSS, MaterialUI, Axios, Redux"],
     jobDesk: [
@@ -110,6 +118,7 @@ export const WorkExperience = [
     position: "Junior Front-End Developer",
     start: "July 2021",
     end: "Dec 2021",
+    location: "Jakarta, Indonesia",
     projects: [],
     stacks: ["ReactJS, JavaScript, HTML, CSS, Bootstrap, Axios, Redux"],
     jobDesk: [
@@ -124,6 +133,7 @@ export const WorkExperience = [
     position: "Junior Front-End Developer",
     start: "July 2021",
     end: "Dec 2021",
+    location: "Bandung, Indonesia",
     projects: ["lemtron.id"],
     stacks: ["JavaScript, HTML, CSS, Bootstrap, Laravel, PHP"],
     jobDesk: [
