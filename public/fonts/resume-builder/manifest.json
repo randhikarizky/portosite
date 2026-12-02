@@ -1,0 +1,528 @@
+{
+  "generatedAt": "2026-11-24T17:25:19.654Z",
+  "upstreamSource": "Google Fonts (fonts.googleapis.com & github.com/google/fonts)",
+  "defaultFont": "Arimo",
+  "fonts": [
+    {
+      "family": "Arimo",
+      "slug": "arimo",
+      "category": "sans-serif",
+      "reference": "Arial",
+      "descriptionId": "Netral, bersih, profesional",
+      "descriptionEn": "Neutral, clean, professional",
+      "licenseName": "Apache-2.0",
+      "licensePath": "/fonts/resume-builder/arimo/LICENSE.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/arimo/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/arimo/regular.ttf",
+          "sha256": "e5717ff6c2063b0e596176ddad929b0a98a6d8db694f43a8ba26c99675625b67",
+          "bytes": 316132,
+          "sourceUrl": "https://fonts.gstatic.com/s/arimo/v36/P5sfzZCDf9_T_3cV7NCUECyoxNk37cxsBw.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/arimo/bold.ttf",
+          "sha256": "22261f10e78d5e16e5ae305cc6f4a0c5ca24a4b1f0e14d3eec5750fb57877a5a",
+          "bytes": 316668,
+          "sourceUrl": "https://fonts.gstatic.com/s/arimo/v36/P5sfzZCDf9_T_3cV7NCUECyoxNk3CstsBw.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/arimo/italic.ttf",
+          "sha256": "a442dfa53860966c8a895ada31313f0bc3e0e3a821b1e0ec032e8cfe6524fc1c",
+          "bytes": 338536,
+          "sourceUrl": "https://fonts.gstatic.com/s/arimo/v36/P5sdzZCDf9_T_10c3i9MeUcyat4iJY-ERBrE.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/arimo/bold-italic.ttf",
+          "sha256": "cd9567cc96a376549a10a0812b72753839b00f56fc775bf18b5f04acfd06a53f",
+          "bytes": 339928,
+          "sourceUrl": "https://fonts.gstatic.com/s/arimo/v36/P5sdzZCDf9_T_10c3i9MeUcyat4iJY9jQxrE.ttf"
+        }
+      }
+    },
+    {
+      "family": "Carlito",
+      "slug": "carlito",
+      "category": "sans-serif",
+      "reference": "Calibri",
+      "descriptionId": "Modern, nyaman dibaca",
+      "descriptionEn": "Modern, comfortable to read",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/carlito/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/carlito/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/carlito/regular.ttf",
+          "sha256": "e28ce5d2a68adeace3985b208ff55149b3c8631489c3e01c7fd1035dbe1ea6fb",
+          "bytes": 563228,
+          "sourceUrl": "https://fonts.gstatic.com/s/carlito/v4/3Jn9SDPw3m-pk039PDA.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/carlito/bold.ttf",
+          "sha256": "e8cbd1c09aba159b46df561b5231b50194d3f25d2bd149132a7fd769f72f7922",
+          "bytes": 612904,
+          "sourceUrl": "https://fonts.gstatic.com/s/carlito/v4/3Jn4SDPw3m-pk039BIykaX0.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/carlito/italic.ttf",
+          "sha256": "066d57dc82871462072af8b745a1c614502a0bf07eb9dfd278705ee90a8c4162",
+          "bytes": 550636,
+          "sourceUrl": "https://fonts.gstatic.com/s/carlito/v4/3Jn_SDPw3m-pk039DDKBSQ.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/carlito/bold-italic.ttf",
+          "sha256": "e410c1da2a522752917b8d4129ca06e2041382af472839b0e7f36bae7f9fc1b0",
+          "bytes": 702444,
+          "sourceUrl": "https://fonts.gstatic.com/s/carlito/v4/3Jn6SDPw3m-pk039DDK59XglVg.ttf"
+        }
+      }
+    },
+    {
+      "family": "Roboto",
+      "slug": "roboto",
+      "category": "sans-serif",
+      "reference": "Helvetica (visual only)",
+      "descriptionId": "Sederhana, terstruktur",
+      "descriptionEn": "Simple, structured",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/roboto/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/roboto/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/roboto/regular.ttf",
+          "sha256": "dece7c71bbe61710787f0839c722c65e87355dd2eb4a823e6b5488121ff81e4b",
+          "bytes": 123720,
+          "sourceUrl": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbWmT.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/roboto/bold.ttf",
+          "sha256": "35757eaa996b3359022f47f164a67ee9eac04971af24c5b8fbd4b89e844ff190",
+          "bytes": 124292,
+          "sourceUrl": "https://fonts.gstatic.com/s/roboto/v51/KFOMCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWuYjammT.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/roboto/italic.ttf",
+          "sha256": "4d3035883c531846bd1ce2dc89f36d932e72dc114f56062c7e3a9cdd74f3d3ea",
+          "bytes": 127988,
+          "sourceUrl": "https://fonts.gstatic.com/s/roboto/v51/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLoHQiA8.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/roboto/bold-italic.ttf",
+          "sha256": "be7639306a4fc4a02ce2ae2ff59eb1335e4db4a7379dd0a384ed7cc053817789",
+          "bytes": 128772,
+          "sourceUrl": "https://fonts.gstatic.com/s/roboto/v51/KFOKCnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmOClHrs6ljXfMMLmbXiA8.ttf"
+        }
+      }
+    },
+    {
+      "family": "Open Sans",
+      "slug": "open-sans",
+      "category": "sans-serif",
+      "reference": null,
+      "descriptionId": "Terbuka, mudah dibaca",
+      "descriptionEn": "Open, readable",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/open-sans/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/opensans/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/open-sans/regular.ttf",
+          "sha256": "47ed1cfaa7ffca04a04ab850b2938fd52c09d1b44cfa3e2980878e166b0cbd87",
+          "bytes": 122116,
+          "sourceUrl": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsjZ0C4n.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/open-sans/bold.ttf",
+          "sha256": "75367e6da7d914eaed87883ba51b2a2b5816b5cdbb39f96ec5c81a5b032bfd5a",
+          "bytes": 122132,
+          "sourceUrl": "https://fonts.gstatic.com/s/opensans/v44/memSYaGs126MiZpBA-UvWbX2vVnXBbObj2OVZyOOSr4dVJWUgsg-1y4n.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/open-sans/italic.ttf",
+          "sha256": "1bc0594a83762b2c25d38915a34464b7fec6088298ca22d151757bf98d6700ec",
+          "bytes": 127392,
+          "sourceUrl": "https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0Rk8ZkaVc.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/open-sans/bold-italic.ttf",
+          "sha256": "6d3884d0d57c1b67e9c50c54eca7b69c535c114e76bd7a9cfda0258588185553",
+          "bytes": 127156,
+          "sourceUrl": "https://fonts.gstatic.com/s/opensans/v44/memQYaGs126MiZpBA-UFUIcVXSCEkx2cmqvXlWq8tWZ0Pw86hd0RkyFjaVc.ttf"
+        }
+      }
+    },
+    {
+      "family": "Lato",
+      "slug": "lato",
+      "category": "sans-serif",
+      "reference": null,
+      "descriptionId": "Profesional, hangat",
+      "descriptionEn": "Professional, warm",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/lato/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/lato/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/lato/regular.ttf",
+          "sha256": "f43f1c7780d69792278f04b136c934a0298fc66f2e974bac13dd2e53adc52bde",
+          "bytes": 72312,
+          "sourceUrl": "https://fonts.gstatic.com/s/lato/v25/S6uyw4BMUTPHvxk.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/lato/bold.ttf",
+          "sha256": "02e8f4be57ddc47cb7882c41b60216b6085b1ceaf717514be2b88fa15396238d",
+          "bytes": 70576,
+          "sourceUrl": "https://fonts.gstatic.com/s/lato/v25/S6u9w4BMUTPHh6UVew8.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/lato/italic.ttf",
+          "sha256": "ae2f4abf0bf802b3710c474f05d1a34f086ef57001f5751d03e428e113f5a684",
+          "bytes": 72936,
+          "sourceUrl": "https://fonts.gstatic.com/s/lato/v25/S6u8w4BMUTPHjxswWw.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/lato/bold-italic.ttf",
+          "sha256": "0c55b8d34d395c056230c7c5741244de73d0d3cf5fe01b5a0f54cb025fb942fd",
+          "bytes": 74836,
+          "sourceUrl": "https://fonts.gstatic.com/s/lato/v25/S6u_w4BMUTPHjxsI5wqPHA.ttf"
+        }
+      }
+    },
+    {
+      "family": "Source Sans 3",
+      "slug": "source-sans-3",
+      "category": "sans-serif",
+      "reference": null,
+      "descriptionId": "Ringkas, fungsional",
+      "descriptionEn": "Concise, functional",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/source-sans-3/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/source-sans-3/regular.ttf",
+          "sha256": "20ab9752bd19a373dba627393b6c142e6cf8fc2f219119a8e0cb1442ef679ec5",
+          "bytes": 234708,
+          "sourceUrl": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpBtKy2OAdR1K-IwhWudF-R9QMylBJAV3Bo8Ky461EN.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/source-sans-3/bold.ttf",
+          "sha256": "83a72786970a93a8c48eaead886c995676d512c0ee7164138f8ea76ea847d75c",
+          "bytes": 234640,
+          "sourceUrl": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpBtKy2OAdR1K-IwhWudF-R9QMylBJAV3Bo8Kxf7FEN.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/source-sans-3/italic.ttf",
+          "sha256": "4c51c2a49d1bd7046376443c1577b76f251944a6366f5f7918a8377e20e50c1f",
+          "bytes": 209376,
+          "sourceUrl": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpDtKy2OAdR1K-IwhWudF-R3woAa8opPOrG97lwqLlO9C4.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/source-sans-3/bold-italic.ttf",
+          "sha256": "3d685c1b7bc3660ab9d92a6e0c04cdf8605065f09c46617fe078b8f1c260d5f3",
+          "bytes": 209356,
+          "sourceUrl": "https://fonts.gstatic.com/s/sourcesans3/v20/nwpDtKy2OAdR1K-IwhWudF-R3woAa8opPOrG97lwqF5J9C4.ttf"
+        }
+      }
+    },
+    {
+      "family": "Inter",
+      "slug": "inter",
+      "category": "sans-serif",
+      "reference": null,
+      "descriptionId": "Modern, minimalis",
+      "descriptionEn": "Modern, minimal",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/inter/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/inter/regular.ttf",
+          "sha256": "1b08e7fc267a5c7e1d614100f604b83e7e8a0be241f0f288faa2b3ac93a683ba",
+          "bytes": 324820,
+          "sourceUrl": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/inter/bold.ttf",
+          "sha256": "b37284b5701b6b168dfc770aa1a4ac492106422fd3ba76bc7641e37434e8019c",
+          "bytes": 326468,
+          "sourceUrl": "https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/inter/italic.ttf",
+          "sha256": "ef8f755d933b9310804cc9152f1f18cb2ac460d6b05054ec913d889c9f11f79e",
+          "bytes": 328252,
+          "sourceUrl": "https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dthjQ.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/inter/bold-italic.ttf",
+          "sha256": "c1811d32ac0f6eed1bbf57529f2ecdfc6c717d48a969dd864942436315a1b198",
+          "bytes": 330132,
+          "sourceUrl": "https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTcvneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcPtxhjQ.ttf"
+        }
+      }
+    },
+    {
+      "family": "Tinos",
+      "slug": "tinos",
+      "category": "serif",
+      "reference": "Times New Roman",
+      "descriptionId": "Klasik, formal",
+      "descriptionEn": "Classic, formal",
+      "licenseName": "Apache-2.0",
+      "licensePath": null,
+      "licenseUrl": null,
+      "enabled": false,
+      "exclusionReason": "Official Google Fonts license file could not be verified",
+      "faces": null
+    },
+    {
+      "family": "Caladea",
+      "slug": "caladea",
+      "category": "serif",
+      "reference": "Cambria",
+      "descriptionId": "Formal, kontemporer",
+      "descriptionEn": "Formal, contemporary",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/caladea/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/caladea/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/caladea/regular.ttf",
+          "sha256": "0e94287486e31bcc02218075db9382ca393e736b5f110661e710eddb90d3f703",
+          "bytes": 75952,
+          "sourceUrl": "https://fonts.gstatic.com/s/caladea/v10/kJEzBugZ7AAjhybUjR8.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/caladea/bold.ttf",
+          "sha256": "5ce56f1fdcd4d7785300e9883908ebb40ed36d8407bfca858b30d39e25082d5a",
+          "bytes": 78580,
+          "sourceUrl": "https://fonts.gstatic.com/s/caladea/v10/kJE2BugZ7AAjhybUtaNY39o.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/caladea/italic.ttf",
+          "sha256": "3e4406322592ef46d7efc30c956533bffe779663d1be94df01accdccc7799aab",
+          "bytes": 76156,
+          "sourceUrl": "https://fonts.gstatic.com/s/caladea/v10/kJExBugZ7AAjhybUvR19_w.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/caladea/bold-italic.ttf",
+          "sha256": "093c64b43c738159916c69d960fbd122cf794c841ece1338035065877a161eb8",
+          "bytes": 77612,
+          "sourceUrl": "https://fonts.gstatic.com/s/caladea/v10/kJE0BugZ7AAjhybUvR1FQ98SrA.ttf"
+        }
+      }
+    },
+    {
+      "family": "Gelasio",
+      "slug": "gelasio",
+      "category": "serif",
+      "reference": "Georgia",
+      "descriptionId": "Elegan, mudah dibaca",
+      "descriptionEn": "Elegant, readable",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/gelasio/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/gelasio/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/gelasio/regular.ttf",
+          "sha256": "7884ef501e51508afee5a77b754325d21940cefaceea86cd679bf446295f088a",
+          "bytes": 100964,
+          "sourceUrl": "https://fonts.gstatic.com/s/gelasio/v14/cIfiMaFfvUQxTTqS3iKJkLGbI41wQL8Ilycs.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/gelasio/bold.ttf",
+          "sha256": "7c4853718408254af7b338bbfa9f04cdac8eaab75d9afde81943a1be543c4e2c",
+          "bytes": 101228,
+          "sourceUrl": "https://fonts.gstatic.com/s/gelasio/v14/cIfiMaFfvUQxTTqS3iKJkLGbI41wQL_vkCcs.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/gelasio/italic.ttf",
+          "sha256": "de9ed7510fb157ff693703a03152f7960ac770259e15361921aba2a87f230435",
+          "bytes": 102636,
+          "sourceUrl": "https://fonts.gstatic.com/s/gelasio/v14/cIfsMaFfvUQxTTqS9Cu7b2nySBfeR6rA1M9v8zQ.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/gelasio/bold-italic.ttf",
+          "sha256": "962c209baa1a7c036b9d00236199bb3026dc64460df3e7bdf202faae65d18fb2",
+          "bytes": 102728,
+          "sourceUrl": "https://fonts.gstatic.com/s/gelasio/v14/cIfsMaFfvUQxTTqS9Cu7b2nySBfeR6rA1Cho8zQ.ttf"
+        }
+      }
+    },
+    {
+      "family": "EB Garamond",
+      "slug": "eb-garamond",
+      "category": "serif",
+      "reference": "Garamond revival",
+      "descriptionId": "Tradisional, berkarakter",
+      "descriptionEn": "Traditional, distinctive",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/eb-garamond/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/eb-garamond/regular.ttf",
+          "sha256": "934aa932b4bc1a75d883f7c3d4d5bbc8278e5e7fcc96d5440bbffd61050cf958",
+          "bytes": 389868,
+          "sourceUrl": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-6_RUAw.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/eb-garamond/bold.ttf",
+          "sha256": "40b4eb8a3c92f651728bc285ac3acacec1005ef5436cf33a337ab5ffe86daf29",
+          "bytes": 392040,
+          "sourceUrl": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGDmQSNjdsmc35JDF1K5E55YMjF_7DPuGi-DPNUAw.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/eb-garamond/italic.ttf",
+          "sha256": "9d2ca86044b885d085059c7e3bed21d6e31456a81a47761e7ade8cd390ebe71d",
+          "bytes": 339240,
+          "sourceUrl": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7e8QI96.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/eb-garamond/bold-italic.ttf",
+          "sha256": "0091630894dabe073cfaecc65c10425d9e74dbf242943ea11f1c3cb533695dff",
+          "bytes": 341916,
+          "sourceUrl": "https://fonts.gstatic.com/s/ebgaramond/v33/SlGFmQSNjdsmc35JDF1K5GRwUjcdlttVFm-rI7dbR496.ttf"
+        }
+      }
+    },
+    {
+      "family": "Libre Baskerville",
+      "slug": "libre-baskerville",
+      "category": "serif",
+      "reference": "Baskerville revival",
+      "descriptionId": "Klasik, editorial",
+      "descriptionEn": "Classic, editorial",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/libre-baskerville/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/librebaskerville/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/libre-baskerville/regular.ttf",
+          "sha256": "f5bc4341f15de5e877d8d95b6b14b33e9a3da1f8fef4ed0700ed407f096cffb6",
+          "bytes": 106728,
+          "sourceUrl": "https://fonts.gstatic.com/s/librebaskerville/v24/kmKUZrc3Hgbbcjq75U4uslyuy4kn0olVQ-LglH6T17uj8Q4SCQ.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/libre-baskerville/bold.ttf",
+          "sha256": "8b008ffdae31b314657cb8e28d822da09893035d06bad9b1ab53ea762549cbd1",
+          "bytes": 106752,
+          "sourceUrl": "https://fonts.gstatic.com/s/librebaskerville/v24/kmKUZrc3Hgbbcjq75U4uslyuy4kn0olVQ-LglH6T17ujFgkSCQ.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/libre-baskerville/italic.ttf",
+          "sha256": "b2149da8101de6ecbc0d5ea9616a0a0a45fbd01701f012a0ae9b0d0ed733c070",
+          "bytes": 109748,
+          "sourceUrl": "https://fonts.gstatic.com/s/librebaskerville/v24/kmKWZrc3Hgbbcjq75U4uslyuy4kn0qNccR04_RUJeby2OU36SgNK.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/libre-baskerville/bold-italic.ttf",
+          "sha256": "98ccff0ec50430e03ac0ec19c4e46bb15a90092bae861290f4464b39740228e8",
+          "bytes": 110032,
+          "sourceUrl": "https://fonts.gstatic.com/s/librebaskerville/v24/kmKWZrc3Hgbbcjq75U4uslyuy4kn0qNccR04_RUJeby2OU0dTQNK.ttf"
+        }
+      }
+    },
+    {
+      "family": "Lora",
+      "slug": "lora",
+      "category": "serif",
+      "reference": null,
+      "descriptionId": "Elegan, modern",
+      "descriptionEn": "Elegant, modern",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/lora/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/lora/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/lora/regular.ttf",
+          "sha256": "1d37d1e34c77be80f0119754ad78df9aad30d5b1c78132a4cbdac0fe567f5d4f",
+          "bytes": 132188,
+          "sourceUrl": "https://fonts.gstatic.com/s/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787weuyJG.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/lora/bold.ttf",
+          "sha256": "ac3145cd8846b6ab3522ac0579a4f5378271f6a93896cb800d27f301fa9f7758",
+          "bytes": 132124,
+          "sourceUrl": "https://fonts.gstatic.com/s/lora/v37/0QI6MX1D_JOuGQbT0gvTJPa787z5vCJG.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/lora/italic.ttf",
+          "sha256": "26243fda8cd938cc2734f46d20d7464822d89378c7f375e187e39f9ed3f20907",
+          "bytes": 137328,
+          "sourceUrl": "https://fonts.gstatic.com/s/lora/v37/0QI8MX1D_JOuMw_hLdO6T2wV9KnW-MoFkqg.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/lora/bold-italic.ttf",
+          "sha256": "467b540c3c722fc6b1eb483cbf18db45bcb54ab3cdafe07ceb90a55dfb03f779",
+          "bytes": 138352,
+          "sourceUrl": "https://fonts.gstatic.com/s/lora/v37/0QI8MX1D_JOuMw_hLdO6T2wV9KnW-C0Ckqg.ttf"
+        }
+      }
+    },
+    {
+      "family": "Source Serif 4",
+      "slug": "source-serif-4",
+      "category": "serif",
+      "reference": null,
+      "descriptionId": "Formal, seimbang",
+      "descriptionEn": "Formal, balanced",
+      "licenseName": "OFL-1.1",
+      "licensePath": "/fonts/resume-builder/source-serif-4/OFL.txt",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourceserif4/OFL.txt",
+      "enabled": true,
+      "exclusionReason": null,
+      "faces": {
+        "normal": {
+          "path": "/fonts/resume-builder/source-serif-4/regular.ttf",
+          "sha256": "f01900495012279f1e95d721c59363395eeffb79ef806eaa4dfa8bd923ccec0b",
+          "bytes": 194464,
+          "sourceUrl": "https://fonts.gstatic.com/s/sourceserif4/v15/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjihdqrhw.ttf"
+        },
+        "bold": {
+          "path": "/fonts/resume-builder/source-serif-4/bold.ttf",
+          "sha256": "0efc0b44578e439999fc8654670925d7abc22d17b557588487acd673ff07c068",
+          "bytes": 194760,
+          "sourceUrl": "https://fonts.gstatic.com/s/sourceserif4/v15/vEFy2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6OAVIJmeUDygwjivBtrhw.ttf"
+        },
+        "italics": {
+          "path": "/fonts/resume-builder/source-serif-4/italic.ttf",
+          "sha256": "eb04ae6974781ab7145f7ea57838bf0248b6fc0280a5a5e803c1b56f687e7621",
+          "bytes": 183552,
+          "sourceUrl": "https://fonts.gstatic.com/s/sourceserif4/v15/vEF02_tTDB4M7-auWDN0ahZJW1ge6NmXpVAHV83Bfb_US2D2QYxoUKIkn98pRl9dCw.ttf"
+        },
+        "bolditalics": {
+          "path": "/fonts/resume-builder/source-serif-4/bold-italic.ttf",
+          "sha256": "c1ad73c368fd9ae22df53fbd75ee3b81d9900885a607491586fe182584b03a13",
+          "bytes": 183648,
+          "sourceUrl": "https://fonts.gstatic.com/s/sourceserif4/v15/vEF02_tTDB4M7-auWDN0ahZJW1ge6NmXpVAHV83Bfb_US2D2QYxoUKIkn98poVhdCw.ttf"
+        }
+      }
+    }
+  ]
+}
