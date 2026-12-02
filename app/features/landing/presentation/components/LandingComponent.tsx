@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import useResponsive from "@/app/global/hooks/useResponsive";
 import customShadows from "@/assets/theme/customShadows";
 import {
@@ -7,15 +8,23 @@ import {
   LinkedIn,
   Description,
   ArrowRight,
+  PostAdd,
 } from "@mui/icons-material";
 import {
   Avatar,
   Box,
   Chip,
+  ClickAwayListener,
   Container,
   Grid,
   IconButton,
   Link,
+  ListItemIcon,
+  ListItemText,
+  MenuItem,
+  MenuList,
+  Paper,
+  Popper,
   Stack,
   Tooltip,
   Typography,
@@ -47,6 +56,40 @@ const StyledGrid = styled(Grid)(({ theme }) => ({
 const LandingComponent = () => {
   const isDesktop = useResponsive({ query: "up", start: "md" });
   const router = useRouter();
+  const [resumeMenuOpen, setResumeMenuOpen] = useState(false);
+  const resumeTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const hoverCloseTimerRef = useRef<number | null>(null);
+
+  const clearHoverCloseTimer = () => {
+    if (hoverCloseTimerRef.current !== null) {
+      window.clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => clearHoverCloseTimer();
+  }, []);
+
+  const handleResumeHoverOpen = () => {
+    if (!isDesktop) return;
+    clearHoverCloseTimer();
+    setResumeMenuOpen(true);
+  };
+
+  const handleResumeHoverClose = () => {
+    if (!isDesktop) return;
+    clearHoverCloseTimer();
+    hoverCloseTimerRef.current = window.setTimeout(() => {
+      setResumeMenuOpen(false);
+    }, 120);
+  };
+
+  const handleResumeNavigate = (href: string) => {
+    clearHoverCloseTimer();
+    setResumeMenuOpen(false);
+    router.push(href);
+  };
 
   return (
     <Container
@@ -89,14 +132,119 @@ const LandingComponent = () => {
                   opacity: 0.75,
                 }}
               >
-                <Tooltip title="Checkout my digital resume!">
-                  <IconButton
-                    size="medium"
-                    onClick={() => router.push("/resume")}
+                <ClickAwayListener onClickAway={() => setResumeMenuOpen(false)}>
+                  <Box
+                    onMouseEnter={handleResumeHoverOpen}
+                    onMouseLeave={handleResumeHoverClose}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape" && resumeMenuOpen) {
+                        setResumeMenuOpen(false);
+                        resumeTriggerRef.current?.focus();
+                      }
+                    }}
+                    sx={{ display: "inline-flex", position: "relative" }}
                   >
-                    <Description />
-                  </IconButton>
-                </Tooltip>
+                    <IconButton
+                      ref={resumeTriggerRef}
+                      size="medium"
+                      aria-label="Resume options"
+                      aria-haspopup="menu"
+                      aria-expanded={resumeMenuOpen}
+                      aria-controls={resumeMenuOpen ? "resume-selector-menu" : undefined}
+                      onClick={() => setResumeMenuOpen((prev) => !prev)}
+                      sx={{
+                        "&:focus-visible": {
+                          outline: "2px solid #07617F",
+                          outlineOffset: 2,
+                        },
+                      }}
+                    >
+                      <Description />
+                    </IconButton>
+
+                    <Popper
+                      id="resume-selector-menu"
+                      open={resumeMenuOpen}
+                      anchorEl={resumeTriggerRef.current}
+                      placement={isDesktop ? "top-start" : "bottom-start"}
+                      sx={{ zIndex: 1300 }}
+                      modifiers={[{ name: "offset", options: { offset: [0, 8] } }]}
+                    >
+                      <Paper
+                        elevation={0}
+                        onMouseEnter={handleResumeHoverOpen}
+                        onMouseLeave={handleResumeHoverClose}
+                        sx={{
+                          minWidth: 230,
+                          borderRadius: 2,
+                          border: "1px solid",
+                          borderColor: "divider",
+                          bgcolor: "#EEF4F8",
+                          boxShadow: customShadows().primary,
+                          overflow: "hidden",
+                        }}
+                      >
+                        <MenuList dense={false} sx={{ p: 0.75 }}>
+                          <MenuItem
+                            onClick={() => handleResumeNavigate("/resume")}
+                            sx={{
+                              borderRadius: 1.5,
+                              minHeight: 44,
+                              "&:hover": {
+                                bgcolor: alpha("#CDFBF0", 0.35),
+                              },
+                            }}
+                          >
+                            <ListItemIcon sx={{ minWidth: 34, color: "#07617F" }}>
+                              <Description fontSize="small" />
+                            </ListItemIcon>
+                            <ListItemText
+                              primary="My Digital Resume"
+                              secondary="View Randhika's resume"
+                              primaryTypographyProps={{
+                                variant: "body2",
+                                fontWeight: 700,
+                                color: "#212E4D",
+                              }}
+                              secondaryTypographyProps={{
+                                variant: "caption",
+                                color: "#4C5B73",
+                              }}
+                            />
+                          </MenuItem>
+                          <MenuItem
+                            onClick={() => handleResumeNavigate("/resume-builder")}
+                            sx={{
+                              borderRadius: 1.5,
+                              minHeight: 44,
+                              mt: 0.25,
+                              "&:hover": {
+                                bgcolor: alpha("#CDFBF0", 0.35),
+                              },
+                            }}
+                          >
+                            <ListItemIcon sx={{ minWidth: 34, color: "#07617F" }}>
+                              <PostAdd fontSize="small" />
+                            </ListItemIcon>
+                            <ListItemText
+                              primary="ATS Resume Builder"
+                              secondary="Create your own CV"
+                              primaryTypographyProps={{
+                                variant: "body2",
+                                fontWeight: 700,
+                                color: "#212E4D",
+                              }}
+                              secondaryTypographyProps={{
+                                variant: "caption",
+                                color: "#4C5B73",
+                              }}
+                            />
+                          </MenuItem>
+                        </MenuList>
+                      </Paper>
+                    </Popper>
+                  </Box>
+                </ClickAwayListener>
                 <Tooltip title="Let's get connected on LinkedIn!">
                   <IconButton
                     href="https://www.linkedin.com/in/randhikar"

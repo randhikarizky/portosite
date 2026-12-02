@@ -28,15 +28,31 @@ type Props = {
 
 const LayoutComponent = (props: Props) => {
   const router = useRouter();
+  const isFullViewportResume =
+    router.pathname === "/resume" ||
+    router.pathname.startsWith("/resume-builder/studio");
+
+  if (isFullViewportResume) {
+    return (
+      <div
+        style={{
+          minHeight: "100dvh",
+          width: "100%",
+          background: "#EEF4F8",
+          overflowX: "clip",
+        }}
+      >
+        {props.children}
+      </div>
+    );
+  }
 
   return (
     <RootStyle>
       <MainStyle
         sx={{
-          background: router.pathname.includes("resume")
-            ? "white"
-            : alpha("#CDFBF0", 0.25),
-          color: router.pathname.includes("resume") ? "black" : "unset",
+          background: alpha("#CDFBF0", 0.25),
+          color: "unset",
         }}
       >
         {props.children}

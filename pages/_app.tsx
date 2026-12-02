@@ -1,7 +1,8 @@
 import { AppProps } from "next/app";
+import { useRouter } from "next/router";
 import ThemeConfig from "@/assets/theme";
 import GlobalStyles from "@/assets/theme/globalStyles";
-import { AppBar, Toolbar, alpha, styled, useTheme } from "@mui/material";
+import { Toolbar } from "@mui/material";
 import Layout from "@/app/global/components/Layouts/Layout";
 import ScrollTop from "@/app/global/components/ScrollToTop";
 import AnimatedCursor from "react-animated-cursor";
@@ -14,18 +15,25 @@ type CustomAppProps = AppProps & {
 
 const App = ({ Component, pageProps }: CustomAppProps) => {
   const isDesktop = useResponsive({ query: "up", start: "md" });
+  const router = useRouter();
+  const isResumeRoute =
+    router.pathname === "/resume" ||
+    router.pathname.startsWith("/resume-builder");
+  const isFullViewportStudio =
+    router.pathname === "/resume" ||
+    router.pathname.startsWith("/resume-builder/studio");
 
   return (
     <>
       <ThemeConfig>
         <Layout>
           <GlobalStyles />
-          <ScrollTop />
+          {!isFullViewportStudio && <ScrollTop />}
           <Toolbar
             id="back-to-top-anchor"
             sx={{ position: "absolute", top: "0" }}
           />
-          {isDesktop && (
+          {isDesktop && !isResumeRoute && (
             <AnimatedCursor
               showSystemCursor={!isDesktop}
               innerSize={8}

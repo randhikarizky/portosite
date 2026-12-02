@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "portosite"
+  },
+  "targets": {
+    "portosite": {
+      "hosting": {
+        "portosite": [
+          "randhika"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

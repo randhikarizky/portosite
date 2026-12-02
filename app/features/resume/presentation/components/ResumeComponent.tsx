@@ -1,324 +1,154 @@
-import { StyledLink } from "@/app/features/landing/presentation/components/peripherals/StyledLink/StyledLinkComponent";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/router";
+import { Box, Fab, Tooltip } from "@mui/material";
+import { ArrowBackOutlined, Download, Print } from "@mui/icons-material";
 import useResponsive from "@/app/global/hooks/useResponsive";
+import { buildDocument } from "@/app/features/resume-builder/domain/documentModel";
+import BuilderShell from "@/app/features/resume-builder/presentation/components/BuilderShell";
+import PdfLivePreview from "@/app/features/resume-builder/presentation/components/PdfLivePreview";
+import { triggerBlobDownload } from "@/app/features/resume-builder/services/markdownExportService";
 import {
-  Box,
-  Container,
-  Divider,
-  Grid,
-  List,
-  ListItem,
-  ListItemIcon,
-  ListItemText,
-  Stack,
-  Typography,
-} from "@mui/material";
-import { Circle, Work } from "@mui/icons-material";
-import {
-  About,
-  ContactPerson,
-  Education,
-  FullName,
-  HardSkills,
-  SoftSkills,
-  WorkExperience,
-} from "../interface/resume.interface";
+  generatePdfBytesClient,
+  type GeneratedPdfResult,
+} from "@/app/features/resume-builder/services/pdfExportService";
+import { buildPersonalResumeData } from "../../domain/personalResumeAdapter";
 
 const ResumeComponent = () => {
+  const router = useRouter();
   const isDesktop = useResponsive({ query: "up", start: "md" });
+  const resumeData = useMemo(() => buildPersonalResumeData(), []);
+  const canonicalDoc = useMemo(() => buildDocument(resumeData), [resumeData]);
+
+  const [pdfResult, setPdfResult] = useState<GeneratedPdfResult | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const generatePdf = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const result = await generatePdfBytesClient(resumeData);
+      setPdfResult(result);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to generate PDF preview"
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [resumeData]);
+
+  useEffect(() => {
+    generatePdf();
+  }, [generatePdf]);
+
+  const handleDownloadPdf = async () => {
+    try {
+      const result = pdfResult ?? (await generatePdfBytesClient(resumeData));
+      const blob = new Blob([new Uint8Array(result.bytes)], {
+        type: "application/pdf",
+      });
+      triggerBlobDownload(blob, result.filename);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to download PDF"
+      );
+    }
+  };
 
   return (
-    <Container
-      maxWidth="xl"
-      sx={{
-        display: "flex",
-        flexGrow: 1,
-        minHeight: "80dvh",
-        pt: isDesktop ? "unset" : "5dvh",
-      }}
-    >
-      <Stack direction="column" spacing={3}>
-        <Box>
-          <Typography variant="h2" textTransform="uppercase">
-            {FullName}
-          </Typography>
-          <Stack
-            direction="row"
-            spacing={2}
-            alignItems="center"
-            divider={
-              <Divider
-                flexItem
-                orientation="vertical"
-                sx={{ borderWidth: ".075rem" }}
-              />
-            }
-          >
-            {Object.entries(ContactPerson).map(([key, value]) => (
-              <Box key={key} color="action.disabled">
-                {key === "email" ? (
-                  <StyledLink
-                    variant="h6"
-                    href={`mailto:${value}`}
-                    target="_blank"
-                  >
-                    {value}
-                  </StyledLink>
-                ) : key === "linkedin" || key === "website" ? (
-                  <StyledLink
-                    variant="h6"
-                    href={`https://${value}/`}
-                    target="_blank"
-                  >
-                    {value}
-                  </StyledLink>
-                ) : (
-                  <Typography variant="h6">{value}</Typography>
-                )}
-              </Box>
-            ))}
-          </Stack>
+    <BuilderShell title="Resume">
+      <Box
+        sx={{
+          height: "100dvh",
+          width: "100%",
+          overflow: "hidden",
+          position: "relative",
+        }}
+      >
+        <PdfLivePreview
+          lang="en"
+          canonicalDoc={canonicalDoc}
+          pdfBytes={pdfResult?.bytes ?? null}
+          loading={loading}
+          error={error}
+          onRetry={generatePdf}
+          hideToolbar
+        />
+
+        <Box
+          onClick={() => router.push("/")}
+          className="scroll-top"
+          sx={{
+            position: "fixed",
+            bottom: 160,
+            right: 32,
+            zIndex: 999,
+            opacity: isDesktop ? 1 : 0.75,
+          }}
+        >
+          <Tooltip title="Back to home">
+            <Fab
+              color="default"
+              aria-label="Back to home"
+              sx={{ height: "50px", width: "50px" }}
+            >
+              <ArrowBackOutlined fontSize="small" />
+            </Fab>
+          </Tooltip>
         </Box>
-        <Box>
-          <Typography variant="body2">{[...About].join(" ")}</Typography>
+
+        <Box
+          onClick={handleDownloadPdf}
+          className="scroll-top"
+          sx={{
+            position: "fixed",
+            bottom: 96,
+            right: 32,
+            zIndex: 999,
+            opacity: isDesktop ? 1 : 0.75,
+          }}
+        >
+          <Tooltip title="Download resume as PDF">
+            <Fab
+              aria-label="Download resume as PDF"
+              disabled={loading && !pdfResult}
+              sx={{
+                height: "50px",
+                width: "50px",
+                bgcolor: "#07617F",
+                color: "#FFFFFF",
+                "&:hover": { bgcolor: "#023354" },
+              }}
+            >
+              <Download fontSize="small" />
+            </Fab>
+          </Tooltip>
         </Box>
-        <Box>
-          <Grid container spacing={2}>
-            <Grid item xs={12}>
-              <Typography
-                variant="h6"
-                textTransform="uppercase"
-                fontWeight="bolder"
-              >
-                Work Experience
-              </Typography>
-              <Divider
-                flexItem
-                sx={{
-                  borderWidth: ".120rem",
-                  mb: 1,
-                  borderColor: "text.primary",
-                }}
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <Stack direction="column" spacing={2}>
-                {WorkExperience.map((work, index) => (
-                  <Box key={index}>
-                    <Stack>
-                      <Stack
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="center"
-                      >
-                        <Typography variant="subtitle2" fontWeight="bold">
-                          {work.place}
-                          <Typography
-                            component="span"
-                            fontWeight="bold"
-                            color="text.disabled"
-                          >
-                            {" "}
-                            - {work.location}
-                          </Typography>
-                        </Typography>
-                        <Typography variant="subtitle2">
-                          {work.start} - {work.end ? work.end : "Present"}
-                        </Typography>
-                      </Stack>
-                      <Typography variant="body2" fontStyle="italic">
-                        {work.position}
-                      </Typography>
-                      <Box>
-                        {work.jobDesk.length > 0 && (
-                          <List dense disablePadding>
-                            {work.jobDesk.map((desk, idx) => (
-                              <ListItem alignItems="flex-start" key={idx} disableGutters disablePadding>
-                                <ListItemIcon sx={{ minWidth: "1.5rem" }}>
-                                  <Work
-                                    sx={{ width: ".875rem", height: ".875rem" }}
-                                  />
-                                </ListItemIcon>
-                                <ListItemText
-                                  primary={
-                                    <Typography variant="body2">
-                                      {desk}
-                                    </Typography>
-                                  }
-                                />
-                              </ListItem>
-                            ))}
-                          </List>
-                        )}
-                      </Box>
-                      <Box
-                        sx={{ display: "flex", flexDirection: "row", gap: 0.5 }}
-                      >
-                        <Typography variant="body2" fontWeight="bold">
-                          Projects:
-                        </Typography>
-                        <Stack
-                          direction="row"
-                          spacing={1}
-                          flexWrap="wrap"
-                          divider={
-                            <Divider
-                              flexItem
-                              orientation="vertical"
-                              sx={{
-                                borderColor: "black",
-                              }}
-                            />
-                          }
-                        >
-                          {work.projects.length > 0 ? work.projects.map((project, idx) => (
-                            <StyledLink
-                              key={project}
-                              variant="body2"
-                              fontWeight="bold"
-                              href={`https://${project}/`}
-                              target="_blank"
-                            >
-                              {project}
-                            </StyledLink>
-                          )) : <Typography variant="body2" fontStyle="italic">Internal undisclosed projects.</Typography>}
-                        </Stack>
-                      </Box>
-                      <Box
-                        sx={{ display: "flex", flexDirection: "row", gap: 0.5 }}
-                      >
-                        <Typography variant="body2" fontWeight="bold">
-                          Tech Stacks:
-                        </Typography>
-                        <Stack
-                          direction="row"
-                          spacing={1}
-                          flexWrap="wrap"
-                          divider={
-                            <Divider
-                              flexItem
-                              orientation="vertical"
-                              sx={{
-                                borderWidth: ".05rem",
-                                borderColor: "black",
-                              }}
-                            />
-                          }
-                        >
-                          {work.stacks.map((stack, idx) => (
-                            <Typography key={idx} variant="body2">
-                              {stack}
-                            </Typography>
-                          ))}
-                        </Stack>
-                      </Box>
-                    </Stack>
-                  </Box>
-                ))}
-              </Stack>
-            </Grid>
-          </Grid>
+
+        <Box
+          onClick={() => window.print()}
+          className="scroll-top"
+          sx={{
+            position: "fixed",
+            bottom: 32,
+            right: 32,
+            zIndex: 999,
+            opacity: isDesktop ? 1 : 0.75,
+          }}
+        >
+          <Tooltip title="Directly print my resume or save it as PDF">
+            <Fab
+              color="success"
+              aria-label="Print resume"
+              sx={{ height: "50px", width: "50px" }}
+            >
+              <Print fontSize="small" />
+            </Fab>
+          </Tooltip>
         </Box>
-        <Box>
-          <Grid container spacing={2}>
-            <Grid item xs={12}>
-              <Typography
-                variant="h6"
-                textTransform="uppercase"
-                fontWeight="bolder"
-              >
-                Education
-              </Typography>
-              <Divider
-                flexItem
-                sx={{
-                  borderWidth: ".120rem",
-                  mb: 1,
-                  borderColor: "text.primary",
-                }}
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <Stack direction="column" spacing={2}>
-                {Education.map((edu, index) => (
-                  <Box key={index}>
-                    <Stack>
-                      <Stack
-                        direction="row"
-                        justifyContent="space-between"
-                        alignItems="center"
-                      >
-                        <Typography variant="subtitle2" fontWeight="bold">
-                          {edu.name}
-                        </Typography>
-                        <Typography variant="subtitle2">
-                          {edu.start} - {edu.end ? edu.end : "Present"}
-                        </Typography>
-                      </Stack>
-                      <Typography variant="body2" fontStyle="italic">
-                        {edu.degree}
-                        {edu.degree && edu.field ? ", " : ""}
-                        {edu.field}
-                      </Typography>
-                    </Stack>
-                  </Box>
-                ))}
-              </Stack>
-            </Grid>
-          </Grid>
-        </Box>
-        <Box>
-          <Grid container spacing={2}>
-            <Grid item xs={12}>
-              <Typography
-                variant="h6"
-                textTransform="uppercase"
-                fontWeight="bolder"
-              >
-                Skills
-              </Typography>
-              <Divider
-                flexItem
-                sx={{
-                  borderWidth: ".120rem",
-                  mb: 1,
-                  borderColor: "text.primary",
-                }}
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <Stack direction="column" spacing={1} flexWrap="wrap">
-                <Box sx={{ display: "flex", flexDirection: "column" }}>
-                  <Typography variant="body2" fontWeight="bold">
-                    Hard Skills:
-                  </Typography>
-                  <Stack direction="row" flexWrap="wrap">
-                    {HardSkills.map((skill, idx) => (
-                      <Typography key={idx} variant="body2">
-                        {skill}
-                        {idx !== HardSkills.length - 1 ? ", " : ""}
-                      </Typography>
-                    ))}
-                  </Stack>
-                </Box>
-                <Box sx={{ display: "flex", flexDirection: "column" }}>
-                  <Typography variant="body2" fontWeight="bold">
-                    Soft Skills:
-                  </Typography>
-                  <Stack direction="row" flexWrap="wrap">
-                    {SoftSkills.map((skill, idx) => (
-                      <Typography key={idx} variant="body2">
-                        {skill}
-                        {idx !== SoftSkills.length - 1 ? ", " : ""}
-                      </Typography>
-                    ))}
-                  </Stack>
-                </Box>
-              </Stack>
-            </Grid>
-          </Grid>
-        </Box>
-      </Stack>
-    </Container>
+      </Box>
+    </BuilderShell>
   );
 };
 
